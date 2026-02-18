@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dice Game</title>
+</head>
+<body>
+
+<h1>🎲 Dice Game</h1>
+
+<p><strong>Turn:</strong> {{ turn }}</p>
+<p><strong>Point:</strong> {{ point if point else "None" }}</p>
+
+{% if finished %}
+    <p><strong>Game Over</strong></p>
+{% endif %}
+
+<form method="POST">
+    <label>Enter Roll (2–12):</label>
+    <input type="number" name="roll">
+    <button type="submit">Roll</button>
+</form>
+
+<br>
+
+<form method="POST">
+    <button name="roll_random">Roll Random</button>
+</form>
+
+<br>
+
+<a href="/new">Start New Game</a>
+
+<h3>{{ message }}</h3>
+
+</body>
+</html>
